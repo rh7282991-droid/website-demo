@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0"><link rel="preconnect" href="https://uqldklfumjopjzizdijb.supabase.co" crossorigin>
+<title>ShopNoz | Profile</title>
+<link rel="stylesheet" href="css/profile.css?v=6">
+<link rel="stylesheet" href="css/account.css">
+<link rel="stylesheet" href="css/menu-premium.css?v=1">
+
+    
+    
+<script>window.SHOPNOZ_ANALYTICS={ga4:"",gtm:"",metaPixel:"",debug:false};</script>
+<script src="js/analytics.js" defer></script>
+<script src="js/cookie-consent.js" defer></script>
+<script src="js/ecom-events.js" defer></script>
+
+<!-- ShopNoz SEO / PWA (additions only) -->
+<meta name="description" content="ShopNoz account — profile, order history and delivery details in one place.">
+<meta name="theme-color" content="#1b0d16">
+<link rel="canonical" href="https://shopnoz.vercel.app/profile">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:site_name" content="ShopNoz">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="My Account | ShopNoz">
+<meta property="og:description" content="ShopNoz account — profile, order history and delivery details in one place.">
+<meta property="og:url" content="https://shopnoz.vercel.app/profile">
+<meta property="og:image" content="https://shopnoz.vercel.app/assets/img/shopnoz-premium-banner-1.webp">
+<meta property="og:image:alt" content="ShopNoz premium collection">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My Account | ShopNoz">
+<meta name="twitter:description" content="ShopNoz account — profile, order history and delivery details in one place.">
+<meta name="twitter:image" content="https://shopnoz.vercel.app/assets/img/shopnoz-premium-banner-1.webp">
+<script type="application/ld+json" id="sn-ld-org" data-shopnoz-seo="baseline">{"@context":"https://schema.org","@type":"Organization","@id":"https://shopnoz.vercel.app/#organization","name":"ShopNoz","url":"https://shopnoz.vercel.app/","logo":"https://shopnoz.vercel.app/assets/img/shopnoz-logo.png","image":"https://shopnoz.vercel.app/assets/img/shopnoz-premium-banner-1.webp","description":"ShopNoz — an online collection of premium Pakistani and Indian dresses in Bangladesh.","contactPoint":[{"@type":"ContactPoint","telephone":"+8801719286390","contactType":"customer support","areaServed":"BD","availableLanguage":["bn","en"]}],"sameAs":["https://wa.me/8801719286390"]}</script>
+<script type="application/ld+json" id="sn-ld-website" data-shopnoz-seo="baseline">{"@context":"https://schema.org","@type":"WebSite","@id":"https://shopnoz.vercel.app/#website","name":"ShopNoz","url":"https://shopnoz.vercel.app/","inLanguage":"bn","publisher":{"@id":"https://shopnoz.vercel.app/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://shopnoz.vercel.app/search.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
+<script src="js/seo.js?v=2" defer></script>
+<script src="js/pwa.js" defer></script>
+<link rel="stylesheet" href="css/feedback.css?v=1">
+<link rel="stylesheet" href="css/nav-icons.css?v=1">
+<script src="js/sn-feedback.js?v=1"></script>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="shortcut icon" href="icon-192.png">
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <a aria-label='ShopNoz Home' class='sn-brand' href='index.html'>
+  <span class="sn-brand-mark"><img class="sn-brand-img" src="assets/img/shopnoz-logo-160.webp" alt="ShopNoz Logo" width="160" height="225" decoding="async" fetchpriority="high"></span>
+  <span class="sn-brand-text">Shop<span>Noz</span></span>
+</a><div class="icons">
+    <a class='icon' href='search.html' aria-label='Search'>⌕</a>
+    <button class="icon theme-toggle" type="button" onclick="toggleTheme(event)">☾</button>
+    <button class="icon menu" type="button" onclick="openPremiumMenu(event)">☰</button>
+  </div>
+</header>
+
+
+<section class="auth-shell single-profile">
+  <div class="auth-card auth-card-v2">
+    <span class="ac-glow" aria-hidden="true"></span>
+
+    <div id="authForms">
+      <header class="ac-head">
+        <span class="ac-eyebrow"><i aria-hidden="true"></i>SHOPNOZ ACCOUNT</span>
+        <h2 class="ac-title">Welcome <em>back</em></h2>
+        <p class="ac-sub">Login to see your orders, saved address and faster checkout.</p>
+      </header>
+
+      <div class="auth-tabs" id="authTabs" data-tab="login" role="tablist" aria-label="Account access">
+        <span class="auth-tab-glider" aria-hidden="true"></span>
+        <button class="auth-tab active" type="button" role="tab" aria-selected="true" onclick="showAuthTab('login')">Login</button>
+        <button class="auth-tab" type="button" role="tab" aria-selected="false" onclick="showAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <div class="auth-form active" id="loginForm">
+        <label class="ac-field">
+          <span class="ac-label">Email address</span>
+          <input class="auth-input auth-mail" id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email">
+        </label>
+
+        <label class="ac-field">
+          <span class="ac-label">Password</span>
+          <input class="auth-input auth-lock" id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password">
+        </label>
+
+        <div class="ac-row">
+          <button class="auth-link ac-link" type="button" onclick="resetShopNozPassword()">Forgot password?</button>
+        </div>
+
+        <button class="auth-btn auth-primary ac-submit" type="button" onclick="loginShopNozUser()">
+          <span>Login</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg>
+        </button>
+
+        <p class="ac-switch">New to ShopNoz? <button type="button" onclick="showAuthTab('signup')">Create an account</button></p>
+      </div>
+
+      <div class="auth-form" id="signupForm">
+        <label class="ac-field">
+          <span class="ac-label">Full name</span>
+          <input class="auth-input auth-user" id="signupName" type="text" placeholder="Your name" autocomplete="name">
+        </label>
+
+        <label class="ac-field">
+          <span class="ac-label">Phone number</span>
+          <input class="auth-input auth-phone" id="signupPhone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel">
+        </label>
+
+        <label class="ac-field">
+          <span class="ac-label">Email address</span>
+          <input class="auth-input auth-mail" id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email">
+        </label>
+
+        <label class="ac-field">
+          <span class="ac-label">Create password</span>
+          <input class="auth-input auth-lock" id="signupPassword" type="password" placeholder="at least 8 characters" autocomplete="new-password">
+        </label>
+
+        <button class="auth-btn auth-primary ac-submit" type="button" id="signupBtn" onclick="signupShopNozUser()">
+          <span>Create Account</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg>
+        </button>
+
+        <p class="ac-switch">Already have an account? <button type="button" onclick="showAuthTab('login')">Login</button></p>
+      </div>
+    </div>
+
+    <div class="user-panel" id="userPanel">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:4px">
+        <div class="user-avatar" id="userAvatar">S</div>
+        <div>
+          <h2 style="margin:0 0 5px">My Account</h2>
+          <p style="margin:0">You are logged in to ShopNoz.</p>
+        </div>
+      </div>
+      <div class="user-data">
+        <div><b>Name:</b> <span id="profileName">Loading...</span></div>
+        <div><b>Email:</b> <span id="profileEmail">Loading...</span></div>
+        <div><b>Phone:</b> <span id="profilePhone">Not added</span></div>
+        <div><b>User ID:</b> <span id="profileUid">Loading...</span></div>
+      
+      <div class="delivery-box">
+        <h3>Delivery Information</h3>
+        <p>Save your delivery address once and it will be added automatically when you place an order.</p>
+        <div class="delivery-grid">
+          <textarea class="auth-input" id="profileAddress" placeholder="Full address"></textarea>
+          <input class="auth-input" id="profileArea" type="text" placeholder="Area / Thana">
+          <input class="auth-input" id="profileCity" type="text" placeholder="City">
+          <button class="auth-btn" type="button" onclick="saveShopNozDeliveryInfo()">Save Address</button>
+        </div>
+      </div>
+</div>
+      <div id="accRoot" class="acc-root" hidden></div>
+
+      <button class="auth-btn dark" type="button" onclick="logoutShopNozUser()">Logout</button>
+    </div>
+  </div>
+</section>
+
+<nav class="bottom">
+  <div class="bottom-inner">
+    <a class='navitem' href='index.html'><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6"/><path d="M6.2 9.9V19h11.6V9.9"/><path d="M10 19v-4.4h4V19"/></svg></i><span>Home</span></a>
+    <a class='navitem' href='products.html'><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="7" height="7" rx="1.6"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.6"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.6"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.6"/></svg></i><span>Category</span></a>
+    <a class="float" href="https://wa.me/8801719286390" aria-label="WhatsApp Message"></a>
+    <a class='navitem' href='cart.html'><span class="cart-nav-icon"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 8h11.6l1 11.2H5.2L6.2 8Z"/><path d="M9.2 8V6.4a2.8 2.8 0 0 1 5.6 0V8"/></svg></i><span id="cartCount">0</span></span><span>Cart</span></a>
+    <a class='navitem active' href='profile.html'><i><svg class="profile-user-svg" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 12.4c2.35 0 4.25-1.9 4.25-4.25S14.35 3.9 12 3.9s-4.25 1.9-4.25 4.25 1.9 4.25 4.25 4.25Z"/>
+  <path d="M4.8 20.1c1.35-3.35 4-5.05 7.2-5.05s5.85 1.7 7.2 5.05"/>
+</svg></i><span>Profile</span></a>
+  </div>
+</nav>
+
+
+
+<footer class="sn-footer" style="margin:34px 0 12px;padding-top:16px;border-top:1px solid rgba(127,127,127,.22)">
+  <nav class="sn-footer-links" aria-label="Information and Support" style="display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:13px;line-height:1.9;text-align:center">
+    <a href="page.html?slug=about" style="color:inherit;opacity:.74;text-decoration:none">About Us</a>
+    <a href="page.html?slug=faq" style="color:inherit;opacity:.74;text-decoration:none">FAQ</a>
+    <a href="page.html?slug=contact" style="color:inherit;opacity:.74;text-decoration:none">Contact</a>
+    <a href="page.html?slug=policy" style="color:inherit;opacity:.74;text-decoration:none">Return Policy</a>
+    <a href="track.html" style="color:inherit;opacity:.74;text-decoration:none">Order Tracking</a>
+  </nav>
+</footer>
+
+<div class="premium-menu" id="premiumMenu">
+  <div class="menu-panel">
+    <div class="menu-head">
+      <h2>Menu</h2>
+      <button class="menu-close" type="button" onclick="closePremiumMenu(event)">×</button>
+    </div>
+    <div class="menu-links">
+      <a class='menu-link' href='index.html'>Home</a>
+      <a class='menu-link' href='wishlist.html'>Wishlist <span class="menu-count" id="wishlistCount">0</span></a>
+      <a class='menu-link' href='cart.html'>Cart <span class="menu-count" id="menuCartCount">0</span></a>
+      <a class='menu-link' href='track.html'>Order Tracking</a>
+      <button class="menu-link" type="button" onclick="shopnozOpenImageSearchRoute(event)">Image Search</button>
+      <a class='menu-link' href='profile.html'>My Account</a>
+    </div>
+    <div class="menu-footer-brand">ShopNoz Premium Fashion</div>
+  </div>
+</div>
+
+<script src="js/toggletheme-2.js"></script>
+
+
+<script src="js/cart-wishlist-final-fix.js"></script>
+
+
+<script src="js/openpremiummenu-2.js"></script>
+
+
+
+
+
+<script src="js/shopnozopenimagesearchroute.js"></script>
+
+
+<script type="module" src="js/supabase-auth.js"></script>
+<script type="module" src="js/password-eye.js"></script>
+
+
+<script src="js/local-storage-save-hook.js"></script>
+
+
+<script type="module" src="js/supabase-cart-wishlist-sync.js"></script>
+
+
+<script type="module" src="js/supabase-order-system.js"></script>
+
+
+<script type="module" src="js/delivery-profile-info.js"></script>
+
+
+<script type="module" src="js/account-panel.js"></script>
+
+
+<script type="module" src="js/direct-product-order-address-fix.js"></script>
+
+
+<script src="js/size-required-validation.js"></script>
+
+
+<script src="js/direct-order-size-global-fix.js"></script>
+
+
+<script src="js/basic-design-copy-protection.js"></script>
+
+
+<script type="module" src="js/quick-details-full-order-fix.js"></script>
+
+
+<script src="js/image-click-to-quick-details.js"></script>
+
+
+<script src="js/clean-multi-image-gallery-fix-no-observer.js"></script>
+
+<script type="module" src="js/notice-bar.js?v=4"></script>
+</body>
+</html>
