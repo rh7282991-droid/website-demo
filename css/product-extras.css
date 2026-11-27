@@ -1,0 +1,104 @@
+/* ============================================================
+   ShopNoz — product extras + DB-driven home banner
+   ------------------------------------------------------------
+   এই ফাইল শুধু নতুন (px-*) ক্লাস যোগ করে। পুরনো design/class
+   কিছুই বদলায় না — ডেটা না থাকলে কিছুই রেন্ডার হয় না, তাই
+   পেজ হুবহু আগের মতোই থাকে। সব রঙ main.css-এর palette:
+   gold #d8b25c / rose #ff5b84 / dark card surface.
+   ============================================================ */
+
+/* ---------- quick-view / detail modal extras ---------- */
+.px-extras{margin:16px 0 4px;display:flex;flex-direction:column;gap:2px}
+.px-extras[hidden]{display:none!important}
+
+.px-tabs{display:flex;gap:6px;margin:0 0 12px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)}
+.px-tab{flex:1;border:0;border-radius:999px;padding:9px 10px;background:transparent;color:#b7b7c0;font:inherit;font-size:13px;font-weight:900;cursor:pointer;transition:.25s ease}
+.px-tab.active{background:linear-gradient(180deg,rgba(216,178,92,.28),rgba(216,178,92,.10));color:#f4d987;box-shadow:inset 0 0 0 1px rgba(216,178,92,.32)}
+
+.px-block{margin:0 0 13px}
+.px-label{display:block;margin:0 0 8px;font-size:11.5px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:#f4d987}
+
+.px-swatches{display:flex;flex-wrap:wrap;gap:10px}
+.px-swatch{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:#1b1b20;cursor:pointer;padding:0;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.30);transition:.22s ease}
+.px-swatch:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.px-swatch.active{box-shadow:0 0 0 3px rgba(216,178,92,.30),0 0 0 5px rgba(216,178,92,.10),inset 0 1px 0 rgba(255,255,255,.30)}
+.px-color-name{margin-top:7px;font-size:12px;font-weight:800;color:#b8b8c0}
+
+.px-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.10);font-size:13px}
+.px-row b{color:#f4d987;font-weight:900;white-space:nowrap}
+.px-row span{color:#d6d6dc;text-align:right;word-break:break-word}
+
+.px-specs{width:100%;border-collapse:collapse;margin:2px 0 0;font-size:13px}
+.px-specs th,.px-specs td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;word-break:break-word}
+.px-specs th{width:42%;color:#f4d987;font-weight:900}
+.px-specs td{color:#d6d6dc}
+
+.px-link{border:0;background:transparent;padding:0;color:#f4d987;font:inherit;font-size:12px;font-weight:900;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.px-link:hover{color:#ffe9ab}
+
+.px-guide{margin-top:10px;padding:12px 13px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);font-size:12.5px;line-height:1.65;color:#d6d6dc;white-space:pre-line;max-height:200px;overflow:auto}
+.px-guide[hidden]{display:none!important}
+.px-guide table{width:100%;border-collapse:collapse;white-space:normal;font-size:12.5px}
+.px-guide th,.px-guide td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+.px-guide th{color:#f4d987;font-weight:900}
+
+.px-video{margin:0 0 12px;border-radius:24px;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 44px rgba(0,0,0,.40)}
+.px-video[hidden]{display:none!important}
+.px-video iframe,.px-video video{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;background:#000;object-fit:cover}
+
+.px-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.px-actions .cart-btn{width:auto;flex:1;margin-top:0}
+.px-actions .demo-details-btn{width:auto;flex:1;margin-top:0}
+
+/* share pill reuses .demo-pill geometry so the meta row looks untouched */
+.demo-pill.px-share{font-family:inherit;cursor:pointer;color:#f4d987;border-color:rgba(216,178,92,.38);background:rgba(216,178,92,.08);transition:.22s ease}
+.demo-pill.px-share:hover{background:rgba(216,178,92,.18)}
+
+/* ---------- related products inside the modal ---------- */
+.px-related{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.10)}
+.px-related-title{margin:0 0 12px;font-size:20px;letter-spacing:-.4px}
+.px-related-grid{grid-template-columns:repeat(4,1fr);gap:12px}
+.px-related-grid .photo{height:170px}
+.px-related-grid .pbody{padding:12px}
+.px-related-grid .pbody h3{font-size:15px}
+.px-related-grid .pdesc{display:none}
+@media(max-width:760px){
+  .px-related-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .px-related-grid .photo{height:150px}
+}
+
+/* ---------- toast (share / cart feedback) ---------- */
+.px-toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:2000;max-width:min(86vw,420px);padding:12px 18px;border-radius:999px;background:linear-gradient(180deg,rgba(38,39,45,.98),rgba(12,12,15,.98));border:1px solid rgba(216,178,92,.38);color:#f6e4b0;font-size:13px;font-weight:900;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.60);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .26s ease,transform .26s ease}
+.px-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- DB banner caption on the existing hero slider ---------- */
+.px-hero-caption{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 18px 46px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.30) 38%,rgba(0,0,0,.74));pointer-events:none;color:#fff}
+.px-hero-caption h2{margin:0;max-width:min(620px,88%);font-size:clamp(18px,3.4vw,34px);line-height:1.12;letter-spacing:-.6px;font-weight:900;text-shadow:0 8px 26px rgba(0,0,0,.60)}
+.px-hero-caption p{margin:0;max-width:min(560px,84%);font-size:clamp(11px,2.1vw,15px);line-height:1.5;color:#e8e8ee;text-shadow:0 6px 20px rgba(0,0,0,.55)}
+.px-hero-caption .btn{margin-top:6px;min-height:0;padding:9px 16px;font-size:12.5px;border-radius:999px;pointer-events:auto}
+@media(max-width:420px){
+  .px-hero-caption{padding:8px 12px 40px;gap:4px}
+  .px-hero-caption h2{font-size:16px;line-height:1.16;letter-spacing:-.3px}
+  .px-hero-caption p{font-size:10.5px;line-height:1.4}
+  .px-hero-caption .btn{padding:7px 12px;font-size:11px;border-radius:999px}
+}
+
+/* ---------- DB subtitle under an existing section heading ---------- */
+.px-section-sub{margin:-8px 0 14px;font-size:15px;line-height:1.5;color:#b9b9c2}
+
+/* ---------- light mode parity ---------- */
+body.light-mode .px-tabs{background:rgba(0,0,0,.035);border-color:rgba(0,0,0,.08)}
+body.light-mode .px-tab{color:#5f5f68}
+body.light-mode .px-tab.active{color:#7a5512;background:linear-gradient(180deg,rgba(216,178,92,.30),rgba(216,178,92,.12));box-shadow:inset 0 0 0 1px rgba(216,178,92,.42)}
+body.light-mode .px-label,body.light-mode .px-row b,body.light-mode .px-specs th{color:#8a6116}
+body.light-mode .px-row{border-bottom-color:rgba(0,0,0,.08)}
+body.light-mode .px-row span,body.light-mode .px-specs td{color:#3d3d45}
+body.light-mode .px-specs th,body.light-mode .px-specs td{border-bottom-color:rgba(0,0,0,.08)}
+body.light-mode .px-guide{background:rgba(0,0,0,.035);border-color:rgba(0,0,0,.08);color:#3d3d45}
+body.light-mode .px-guide th{color:#8a6116}
+body.light-mode .px-guide th,body.light-mode .px-guide td{border-bottom-color:rgba(0,0,0,.08)}
+body.light-mode .px-link{color:#8a6116}
+body.light-mode .demo-pill.px-share{color:#7a5512;border-color:rgba(216,178,92,.45);background:rgba(216,178,92,.14)}
+body.light-mode .px-color-name{color:#5b5b66}
+body.light-mode .px-section-sub{color:#555862}
+body.light-mode .px-toast{background:linear-gradient(180deg,#fff,#f2f2f6);color:#7a5512;border-color:rgba(216,178,92,.5)}
